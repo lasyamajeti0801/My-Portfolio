@@ -260,6 +260,8 @@
   height: 38px;
   padding: 0 1.05rem;
   font-size: 0.82rem;
+  transform-style: flat;
+  transform: translate3d(0, var(--lift), 0) scale(var(--scale));
 }
 
 .clg-btn--social {

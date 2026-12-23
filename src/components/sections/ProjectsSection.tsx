@@ -186,6 +186,8 @@ export const ProjectsSection: React.FC = () => {
       )}px) rotateY(${ry.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
       cardEl.style.opacity = opacity.toFixed(3);
       cardEl.style.zIndex = String(zIndex);
+      cardEl.style.pointerEvents = cosA < -0.15 ? 'none' : 'auto';
+      cardEl.setAttribute('aria-hidden', cosA < -0.35 ? 'true' : 'false');
     }
 
     const frontSlot = normalizeSlotIndex(deg);
@@ -543,8 +545,15 @@ export const ProjectsSection: React.FC = () => {
                   className={`carousel-card cosmic-glass ${
                     isFront ? 'carousel-card--front' : 'carousel-card--recessed'
                   }`}
-                  onClick={() => {
+                  onClick={(e) => {
                     if (dragMovedRef.current) return;
+                    if (
+                      (e.target as HTMLElement).closest(
+                        '.carousel-card-actions, a, button',
+                      )
+                    ) {
+                      return;
+                    }
                     if (!isFront) goToIndex(index);
                   }}
                 >
@@ -564,7 +573,30 @@ export const ProjectsSection: React.FC = () => {
 
                     <div
                       className="carousel-card-actions"
-                      onPointerDown={(e) => e.stopPropagation()}
+                      onPointerDown={(e) => {
+                        e.stopPropagation();
+                        dragMovedRef.current = false;
+                        if (e.pointerType === 'touch') {
+                          touchHoldRef.current = true;
+                          if (touchResumeTimerRef.current !== null) {
+                            window.clearTimeout(touchResumeTimerRef.current);
+                          }
+                          touchResumeTimerRef.current = window.setTimeout(() => {
+                            touchHoldRef.current = false;
+                            touchResumeTimerRef.current = null;
+                            if (
+                              modeRef.current === 'idle' &&
+                              isPlayingRef.current &&
+                              !isHoveredRef.current &&
+                              !reducedMotion
+                            ) {
+                              ensureLoop();
+                            }
+                          }, 1200);
+                        }
+                      }}
+                      onMouseDown={(e) => e.stopPropagation()}
+                      onTouchStart={(e) => e.stopPropagation()}
                       onClick={(e) => e.stopPropagation()}
                     >
                       <CrystalButton

@@ -62,6 +62,11 @@
   position: absolute;
   inset: 0;
   opacity: 0.78;
+  pointer-events: none;
+}
+
+.projects-r3f-layer * {
+  pointer-events: none !important;
 }
 
 .projects-container {
@@ -113,7 +118,7 @@
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  transform-style: preserve-3d;
+  transform-style: flat;
   will-change: transform, opacity;
   transition:
     border-color 0.3s ease,
@@ -211,7 +216,7 @@
 
 .carousel-card-body {
   position: relative;
-  z-index: 2;
+  z-index: 5;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -235,11 +240,20 @@
 }
 
 .carousel-card-actions {
+  position: relative;
+  z-index: 10;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.65rem;
   margin-top: 0.45rem;
+}
+
+.carousel-card-actions a,
+.carousel-card-actions button {
+  position: relative;
+  z-index: 12;
+  pointer-events: auto;
 }
 
 /* Controls */
