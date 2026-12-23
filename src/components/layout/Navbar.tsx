@@ -113,24 +113,6 @@ export const Navbar: React.FC<NavbarProps> = memo(({ activeSection }) => {
               transition={navTransition}
             >
               <nav className="navbar-glass" aria-label="Primary Navigation">
-                <a
-                  href="#home"
-                  className="navbar-brand"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection('home');
-                  }}
-                  aria-label="Lasya Majeti — Go to top"
-                >
-                  <span className="lm-monogram" aria-hidden="true">
-                    <span className="lm-monogram-inner">LM</span>
-                  </span>
-                  <span className="navbar-brand-text">
-                    <span className="navbar-brand-name">Lasya Majeti</span>
-                    <span className="navbar-brand-sub">Creative 3D Dev</span>
-                  </span>
-                </a>
-
                 <ul className="navbar-links" role="list">
                   {NAV_ITEMS.map((item) => {
                     const isActive = activeSection === item.id;
