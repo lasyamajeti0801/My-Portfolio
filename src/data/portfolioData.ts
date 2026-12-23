@@ -39,14 +39,16 @@ export const NAV_ITEMS: NavItem[] = [
   { id: 'contact', label: 'Contact' },
 ];
 
+const BASE = import.meta.env.BASE_URL;
+
 export const ASSETS = {
-  galaxyBg: '/assets/images/01-purple-galaxy-background.png',
-  nebulaBg: '/assets/images/02-purple-nebula-background.png',
-  heroCharacter: '/assets/images/03-anime-girl-laptop-hero.png',
-  aboutCharacter: '/assets/images/04-anime-girl-reading-about.png',
-  glassObjects: '/assets/images/06-purple-cyan-glass-3d-objects.png',
-  orbitalRings: '/assets/images/07-purple-cyan-orbital-rings.png',
-  carouselBg: '/assets/images/08-3d-project-carousel-background.png',
+  galaxyBg: `${BASE}assets/images/01-purple-galaxy-background.png`,
+  nebulaBg: `${BASE}assets/images/02-purple-nebula-background.png`,
+  heroCharacter: `${BASE}assets/images/03-anime-girl-laptop-hero.png`,
+  aboutCharacter: `${BASE}assets/images/04-anime-girl-reading-about.png`,
+  glassObjects: `${BASE}assets/images/06-purple-cyan-glass-3d-objects.png`,
+  orbitalRings: `${BASE}assets/images/07-purple-cyan-orbital-rings.png`,
+  carouselBg: `${BASE}assets/images/08-3d-project-carousel-background.png`,
 } as const;
 
 export const HERO_CONTENT = {
