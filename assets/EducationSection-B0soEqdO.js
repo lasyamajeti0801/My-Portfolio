@@ -1,0 +1,21 @@
+import{r,u as l,b as o,j as e,m as c}from"./motion-6SEJFFj3.js";import{c as s,u,E as a}from"./index-Bohu_nbN.js";import"./three-CqViUcxD.js";/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const m=s("Award",[["path",{d:"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526",key:"1yiouv"}],["circle",{cx:"12",cy:"8",r:"6",key:"1vp47v"}]]);/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const h=s("Calendar",[["path",{d:"M8 2v4",key:"1cmpym"}],["path",{d:"M16 2v4",key:"4m81vk"}],["rect",{width:"18",height:"18",x:"3",y:"4",rx:"2",key:"1hopcy"}],["path",{d:"M3 10h18",key:"8toen8"}]]);/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const p=s("GraduationCap",[["path",{d:"M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z",key:"j76jl0"}],["path",{d:"M22 10v6",key:"1lu8f3"}],["path",{d:"M6 12.5V16a6 3 0 0 0 12 0v-3.5",key:"1r8lef"}]]);/**
+ * @license lucide-react v0.468.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const x=s("MapPin",[["path",{d:"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0",key:"1r0f0z"}],["circle",{cx:"12",cy:"10",r:"3",key:"ilqhr7"}]]),v=()=>{const i=u(),n=r.useRef(null),{scrollYProgress:t}=l({target:n,offset:["start 80%","end 55%"]}),d=o(t,[0,1],[.15,1]);return e.jsx("section",{id:"education",className:"education-section section-pad",children:e.jsxs("div",{className:"container",children:[e.jsxs(c.div,{className:"section-header",initial:i?!1:{opacity:0,y:16},whileInView:{opacity:1,y:0},viewport:{once:!0,amount:.14},transition:{duration:.55,ease:[.22,1,.36,1]},children:[e.jsxs("div",{className:"section-eyebrow",children:[e.jsx("span",{className:"section-eyebrow-dot"}),e.jsx("span",{children:"ACADEMIC FOUNDATION"})]}),e.jsx("h2",{className:"section-title",children:a.heading})]}),e.jsxs("div",{ref:n,className:"education-timeline",children:[e.jsx("div",{className:"education-line-track","aria-hidden":"true",children:e.jsx(c.div,{className:"education-line-progress",style:i?{scaleY:1}:{scaleY:d}})}),e.jsxs(c.article,{className:"education-node-wrap",initial:i?!1:{opacity:0,y:20},whileInView:{opacity:1,y:0},viewport:{once:!0,amount:.14},transition:{duration:.6,ease:[.22,1,.36,1]},children:[e.jsx("div",{className:"education-node-orb","aria-hidden":"true",children:e.jsx(p,{size:20})}),e.jsxs("div",{className:"cosmic-glass education-card",children:[e.jsxs("div",{className:"education-card-top",children:[e.jsxs("span",{className:"education-badge",children:[e.jsx(h,{size:14,"aria-hidden":"true"}),e.jsxs("span",{children:["Expected Graduation: ",a.expectedGraduation]})]}),e.jsxs("span",{className:"education-cgpa-pill",children:[e.jsx(m,{size:15,"aria-hidden":"true"}),e.jsxs("span",{children:["CGPA: ",a.cgpa]})]})]}),e.jsx("h3",{className:"education-degree",children:a.degree}),e.jsxs("p",{className:"education-institution",children:[e.jsx(x,{size:16,className:"education-pin","aria-hidden":"true"}),e.jsx("span",{children:a.institution})]}),e.jsxs("div",{className:"education-meta-grid",children:[e.jsxs("div",{className:"education-meta-box",children:[e.jsx("span",{className:"education-meta-label",children:"Program"}),e.jsx("span",{className:"education-meta-value",children:"Computer Science and Engineering"})]}),e.jsxs("div",{className:"education-meta-box",children:[e.jsx("span",{className:"education-meta-label",children:"Academic Standing"}),e.jsx("span",{className:"education-meta-value education-meta-value--cyan",children:a.cgpa})]}),e.jsxs("div",{className:"education-meta-box",children:[e.jsx("span",{className:"education-meta-label",children:"Graduation Year"}),e.jsx("span",{className:"education-meta-value",children:a.expectedGraduation})]})]})]})]})]})]})})};export{v as EducationSection};
