@@ -1,0 +1,181 @@
+.education-section {
+  position: relative;
+}
+
+.education-timeline {
+  position: relative;
+  max-width: 880px;
+  margin-inline: auto;
+  padding-left: 3.75rem;
+}
+
+.education-line-track {
+  position: absolute;
+  left: 23px;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  border-radius: 999px;
+  background: rgba(155, 92, 255, 0.16);
+  overflow: hidden;
+}
+
+.education-line-progress {
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  background: linear-gradient(180deg, #5421a8 0%, #9b5cff 55%, #22d3ee 100%);
+  box-shadow: 0 0 18px rgba(155, 92, 255, 0.85);
+}
+
+.education-node-wrap {
+  position: relative;
+}
+
+.education-node-orb {
+  position: absolute;
+  left: -3.75rem;
+  top: 1.75rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  background: radial-gradient(circle at 30% 30%, #9b5cff, #5421a8);
+  border: 2px solid rgba(233, 213, 255, 0.65);
+  box-shadow:
+    0 0 26px rgba(155, 92, 255, 0.72),
+    0 0 14px rgba(34, 211, 238, 0.4);
+  z-index: 2;
+}
+
+.education-card {
+  padding: clamp(1.5rem, 3vw, 2.35rem);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.education-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(155, 92, 255, 0.42);
+  box-shadow:
+    0 26px 60px rgba(4, 2, 12, 0.72),
+    0 0 36px rgba(155, 92, 255, 0.22);
+}
+
+.education-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.15rem;
+}
+
+.education-badge,
+.education-cgpa-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.education-badge {
+  color: var(--lavender-soft);
+  background: rgba(84, 33, 168, 0.32);
+  border: 1px solid rgba(155, 92, 255, 0.4);
+}
+
+.education-cgpa-pill {
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.22),
+    rgba(155, 92, 255, 0.28)
+  );
+  border: 1px solid rgba(34, 211, 238, 0.48);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+}
+
+.education-degree {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.3vw, 1.8rem);
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.015em;
+}
+
+.education-institution {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0 0 1.5rem;
+  color: var(--text-secondary);
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.55;
+}
+
+.education-pin {
+  color: var(--cyan-highlight);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.education-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.education-meta-box {
+  padding: 0.9rem 1rem;
+  border-radius: 16px;
+  background: rgba(8, 5, 16, 0.52);
+  border: 1px solid rgba(233, 213, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.education-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.education-meta-value {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.education-meta-value--cyan {
+  color: var(--cyan-highlight);
+}
+
+@media (max-width: 720px) {
+  .education-timeline {
+    padding-left: 2.85rem;
+  }
+  .education-line-track {
+    left: 16px;
+  }
+  .education-node-orb {
+    left: -2.85rem;
+    width: 36px;
+    height: 36px;
+  }
+  .education-meta-grid {
+    grid-template-columns: 1fr;
+  }
+}

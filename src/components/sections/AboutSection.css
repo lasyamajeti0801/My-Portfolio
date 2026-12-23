@@ -1,0 +1,208 @@
+.about-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.about-ambient-glow {
+  position: absolute;
+  top: 10%;
+  left: -10%;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(155, 92, 255, 0.2), transparent 65%);
+  filter: blur(50px);
+  pointer-events: none;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+}
+
+.about-visual-col {
+  display: flex;
+  justify-content: center;
+}
+
+.about-character-stage {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 3 / 4;
+  transform: perspective(920px) rotateY(var(--tilt-x)) rotateX(var(--tilt-y));
+  will-change: transform;
+}
+
+.about-spotlight {
+  position: absolute;
+  inset: -14%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(155, 92, 255, 0.42), transparent 58%),
+    radial-gradient(circle at 30% 75%, rgba(34, 211, 238, 0.2), transparent 55%);
+  filter: blur(36px);
+  z-index: 0;
+}
+
+.about-particles {
+  position: absolute;
+  inset: -6%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.about-particle {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: radial-gradient(circle, #ffffff 0%, #e9d5ff 55%, transparent 100%);
+  box-shadow: 0 0 14px rgba(155, 92, 255, 0.85);
+  animation: about-float calc(4.8s + (var(--i) * 0.45s)) ease-in-out infinite alternate;
+}
+
+@keyframes about-float {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translate3d(-8px, -18px, 0);
+    opacity: 0.9;
+  }
+}
+
+.about-character-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  border-radius: 32px;
+  overflow: hidden;
+  border: 1px solid rgba(233, 213, 255, 0.22);
+  box-shadow:
+    0 26px 65px rgba(4, 2, 12, 0.82),
+    0 0 42px rgba(155, 92, 255, 0.28),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+}
+
+.about-character-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.6s ease;
+}
+
+.about-character-stage:hover .about-character-img {
+  transform: scale(1.03);
+}
+
+.about-character-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(8, 5, 16, 0.06) 0%,
+    transparent 35%,
+    rgba(8, 5, 16, 0.38) 100%
+  );
+  pointer-events: none;
+}
+
+.about-content-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.about-heading {
+  text-align: left;
+  margin-bottom: 0.35rem;
+}
+
+.about-card {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  width: 100%;
+}
+
+.about-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.about-paragraph {
+  margin: 0;
+  font-size: clamp(0.98rem, 1.15vw, 1.07rem);
+  line-height: 1.75;
+  color: #e6dcf5;
+}
+
+.about-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.6rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid rgba(233, 213, 255, 0.12);
+}
+
+.about-highlight-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #ffffff;
+  background: linear-gradient(
+    135deg,
+    rgba(84, 33, 168, 0.42),
+    rgba(34, 211, 238, 0.12)
+  );
+  border: 1px solid rgba(155, 92, 255, 0.36);
+  box-shadow: 0 4px 16px rgba(8, 5, 16, 0.45);
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.about-highlight-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 8px 20px rgba(34, 211, 238, 0.18);
+}
+
+.about-pill-icon {
+  color: var(--cyan-highlight);
+}
+
+@media (max-width: 960px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-content-col {
+    align-items: center;
+    text-align: center;
+  }
+  .about-heading {
+    text-align: center;
+  }
+  .about-highlights {
+    justify-content: center;
+  }
+  .about-character-stage {
+    width: min(350px, 86vw);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-particle {
+    animation: none !important;
+  }
+}
